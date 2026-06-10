@@ -1,0 +1,84 @@
+---
+interface TimelineItem {
+  title: string;
+  meta: string;
+  bullets?: string[];
+}
+
+interface Props {
+  items: TimelineItem[];
+}
+const { items } = Astro.props;
+---
+<div class="timeline">
+  {items.map(item => (
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-title">{item.title}</div>
+        <div class="tl-meta">{item.meta}</div>
+        {item.bullets && item.bullets.length > 0 && (
+          <ul class="tl-bullets">
+            {item.bullets.map(b => <li>{b}</li>)}
+          </ul>
+        )}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .timeline { display: flex; flex-direction: column; }
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 20px;
+    position: relative;
+  }
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 14px;
+    width: 1px;
+    height: calc(100% - 6px);
+    background: var(--color-divider);
+  }
+  .tl-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .tl-body { flex: 1; }
+  .tl-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 2px;
+  }
+  .tl-meta {
+    font-size: 9px;
+    color: var(--color-muted);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .tl-bullets { list-style: none; padding: 0; }
+  .tl-bullets li {
+    font-size: 11px;
+    color: var(--color-body);
+    line-height: 1.7;
+    padding-left: 12px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+  .tl-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-size: 9px;
+  }
+</style>

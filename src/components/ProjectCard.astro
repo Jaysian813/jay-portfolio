@@ -1,0 +1,79 @@
+---
+import { path } from '../utils/paths';
+
+interface Props {
+  slug: string;
+  title: string;
+  status: 'active' | 'completed';
+  tags: string[];
+  summary: string;
+}
+const { slug, title, status, tags, summary } = Astro.props;
+---
+<a href={path(`/projects/${slug}`)} class="project-card">
+  <div class="project-accent" class:list={[status]}></div>
+  <div class="project-body">
+    <div class="project-header">
+      <div class="project-title">{title}</div>
+      <div class:list={['project-badge', status]}>{status}</div>
+    </div>
+    <div class="tag-row" style="margin-bottom: 10px;">
+      {tags.map(t => <span class="tag">{t}</span>)}
+    </div>
+    <p class="project-summary">{summary}</p>
+    <div class="project-link">Read full writeup →</div>
+  </div>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    background: var(--color-card);
+    text-decoration: none;
+    transition: box-shadow 0.15s;
+  }
+  .project-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .project-accent {
+    width: 4px;
+    min-width: 4px;
+  }
+  .project-accent.active { background: var(--color-accent); }
+  .project-accent.completed { background: #ccc; }
+  .project-body { flex: 1; padding: 20px 22px; }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .project-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark);
+    line-height: 1.4;
+  }
+  .project-badge {
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 1px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .project-badge.active { background: var(--color-accent); color: #fff; }
+  .project-badge.completed { background: var(--color-tag-bg); color: var(--color-muted); }
+  .project-summary {
+    font-size: 11px;
+    color: var(--color-body);
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .project-link {
+    font-size: 9px;
+    color: var(--color-accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+</style>

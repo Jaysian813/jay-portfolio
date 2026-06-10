@@ -1,15 +1,113 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { path } from '../utils/paths';
 ---
+<BaseLayout title="Home" currentPage="Home">
+  <div class="eyebrow">Biomedical Engineering · MS Candidate</div>
+  <h1 class="hero-headline">
+    Building the next generation<br />
+    of <em>intelligent medical devices.</em>
+  </h1>
+  <p class="hero-body">
+    MS student at SJSU specializing in biosensor signal processing and computer vision.
+    Former Navy Hospital Corpsman and Intuitive Surgical engineering tech —
+    I bring clinical context to hardware and ML research.
+  </p>
+  <div class="btn-row" style="margin-bottom: 40px;">
+    <a href={path('/resume')} class="btn-primary">View Resume</a>
+    <a href={path('/projects')} class="btn-secondary">See Projects</a>
+  </div>
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/jay-portfolio/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Jay G. Meadows</title>
-  </head>
-  <body>
-    <h1>Jay G. Meadows</h1>
-  </body>
-</html>
+  <div class="divider"></div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-number">4 yrs</div>
+      <div class="stat-label">Clinical &amp; Industry Exp.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">2 active</div>
+      <div class="stat-label">Research Projects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">UC Berkeley</div>
+      <div class="stat-label">BS Bioengineering</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">Featured Project</div>
+  <a href={path('/projects/pup-monitor')} class="featured-card">
+    <div class="featured-title">PUP Monitor — Human Performance Analysis Under Pressure</div>
+    <div class="tag-row" style="margin: 6px 0 10px;">
+      <span class="tag">Biosensors</span>
+      <span class="tag">Computer Vision</span>
+      <span class="tag">DSP</span>
+      <span class="tag" style="background: var(--color-accent); color: #fff;">Active</span>
+    </div>
+    <p class="featured-body">
+      Multimodal stress-performance analysis system integrating EDA/EMG biosensors with
+      computer vision-based motion tracking. Applied DSP pipelines to quantify
+      psychophysiological stress and muscle fatigue.
+    </p>
+  </a>
+</BaseLayout>
+
+<style>
+  .hero-headline {
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--color-dark);
+    line-height: 1.35;
+    margin-bottom: 16px;
+  }
+  .hero-headline em { font-style: italic; color: var(--color-accent); }
+  .hero-body {
+    font-size: 13px;
+    color: var(--color-body);
+    line-height: 1.85;
+    max-width: 480px;
+    margin-bottom: 24px;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .stat {
+    background: var(--color-card);
+    padding: 18px;
+    border-top: 2px solid var(--color-accent);
+  }
+  .stat-number {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--color-dark);
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 8px;
+    color: var(--color-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .featured-card {
+    display: block;
+    background: var(--color-card);
+    padding: 20px 20px 20px 18px;
+    border-left: 3px solid var(--color-accent);
+  }
+  .featured-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 4px;
+  }
+  .featured-body {
+    font-size: 11px;
+    color: var(--color-body);
+    line-height: 1.75;
+  }
+</style>

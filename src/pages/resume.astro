@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import SkillGrid from '../components/SkillGrid.astro';
+
+const experience = [
+  {
+    title: 'BE-EPIC Lab — Assistant Researcher',
+    meta: 'San Jose, CA · Jan 2026 – Present',
+    bullets: [
+      '"A Verification Study: Comparing Human and Large Language Model Approaches to Extract Alzheimer\'s Disease Determinants" (Current)',
+    ],
+  },
+  {
+    title: 'Intuitive Surgical — NPV Engineering Tech',
+    meta: 'Sunnyvale, CA · Mar 2025 – Mar 2026',
+    bullets: [
+      'Executed 20+ complex surgical simulations daily to verify da Vinci instruments and endoscopes, ensuring hardware-software integration.',
+      'Identified and resolved system-level failures during simulation testing, proposing procedural improvements for device efficacy and patient safety.',
+      'Collected, analyzed, and documented test data in compliance with design verification procedures, supporting FDA regulatory submissions.',
+    ],
+  },
+  {
+    title: 'US Navy — Hospital Corpsman',
+    meta: 'California · May 2015 – Aug 2019',
+    bullets: [
+      'Maintained and managed a broad range of medical and dental devices, ensuring proper function, regulatory compliance, and operational readiness.',
+      'Delivered direct patient care and assisted in over 1,500 consultations and operations, supporting mission readiness and healthcare delivery.',
+    ],
+  },
+];
+
+const education = [
+  {
+    title: 'Biomedical Engineering M.S. — San Jose State University',
+    meta: 'Present – Dec 2027 · Focus: Biosensor Signal Processing & Computer Vision',
+  },
+  {
+    title: 'Bioengineering B.S. — University of California, Berkeley',
+    meta: 'Graduated May 2024',
+  },
+];
+
+const skills = [
+  {
+    title: 'Programming',
+    skills: ['Python', 'PyTorch', 'TensorFlow', 'MMPose', 'Scikit-learn', 'MATLAB', 'C++'],
+  },
+  {
+    title: 'Engineering Tools',
+    skills: ['SolidWorks', 'CREO', 'Eagle PCB', 'Arduino', 'OpenSIM'],
+  },
+  {
+    title: 'Domain',
+    skills: ['DSP', 'Biosignal Processing', 'Motion Capture', 'Filter Design', 'Human Activity Recognition', 'Biomechanical Analysis', 'Kinematic Modeling'],
+  },
+  {
+    title: 'Languages',
+    skills: ['English (Native)', 'Korean (Native)'],
+  },
+];
+---
+<BaseLayout title="Resume" currentPage="Resume">
+  <div class="page-title">Résumé <em>&</em> Experience</div>
+  <div class="page-subtitle">Last updated June 2026</div>
+  <a href={`${import.meta.env.BASE_URL}resume.pdf`} download class="btn-secondary" style="margin-bottom: 36px; display: inline-block;">
+    ↓ Download PDF
+  </a>
+
+  <div class="section-label">Experience</div>
+  <div style="margin-bottom: 32px;"><Timeline items={experience} /></div>
+
+  <div class="section-label">Education</div>
+  <div style="margin-bottom: 32px;"><Timeline items={education} /></div>
+
+  <div class="section-label">Skills</div>
+  <div style="margin-bottom: 32px;"><SkillGrid groups={skills} /></div>
+
+  <div class="section-label">Achievements</div>
+  <div class="achievements">
+    <div class="achievement">
+      <div class="achievement-title">Command SOQ — 1st Place</div>
+      <div class="achievement-meta">USS Rushmore Sailor of the Quarter, 2018 Q4 &amp; 2019 Q1</div>
+    </div>
+    <div class="achievement">
+      <div class="achievement-title">ESWS Qualification</div>
+      <div class="achievement-meta">Enlisted Surface Warfare Specialist — 2019</div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .achievements { display: flex; flex-direction: column; gap: 12px; }
+  .achievement { background: var(--color-card); padding: 14px 16px; border-left: 3px solid var(--color-accent); }
+  .achievement-title { font-size: 12px; font-weight: 600; color: var(--color-dark); margin-bottom: 3px; }
+  .achievement-meta { font-size: 10px; color: var(--color-muted); }
+</style>

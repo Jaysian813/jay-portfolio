@@ -1,0 +1,121 @@
+---
+import { path } from '../utils/paths';
+
+interface Props {
+  currentPage: string;
+}
+const { currentPage } = Astro.props;
+
+const links = [
+  { label: 'Home',     href: path('/') },
+  { label: 'Resume',   href: path('/resume') },
+  { label: 'Projects', href: path('/projects') },
+  { label: 'Contact',  href: path('/contact') },
+];
+---
+<aside class="sidebar">
+  <a href={path('/')} class="sidebar-name-link">
+    <div class="sidebar-name-accent">Jay G.</div>
+    <div class="sidebar-name">Meadows</div>
+  </a>
+  <div class="sidebar-rule"></div>
+  <div class="sidebar-tagline">Biomedical Engineer<br />Navy Veteran</div>
+
+  <nav class="sidebar-nav">
+    {links.map(link => (
+      <a
+        href={link.href}
+        class:list={['sidebar-nav-item', { active: currentPage === link.label }]}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="https://linkedin.com/in/JM1001" target="_blank" rel="noopener" class="sidebar-link">LinkedIn</a>
+    <a href="https://github.com/Jaysian813" target="_blank" rel="noopener" class="sidebar-link">GitHub</a>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    background: var(--color-sidebar);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .sidebar-name-link { text-decoration: none; }
+  .sidebar-name-accent {
+    color: var(--color-accent);
+    font-family: var(--font-serif);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .sidebar-name {
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+  .sidebar-rule {
+    width: 28px;
+    height: 2px;
+    background: var(--color-accent);
+    margin-bottom: 12px;
+  }
+  .sidebar-tagline {
+    color: #777;
+    font-family: var(--font-serif);
+    font-size: 10px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+  .sidebar-nav-item {
+    font-family: var(--font-serif);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 0 7px 10px;
+    color: #aaa;
+    border-left: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .sidebar-nav-item:hover { color: #ddd; }
+  .sidebar-nav-item.active {
+    color: var(--color-accent);
+    border-left-color: var(--color-accent);
+  }
+  .sidebar-footer {
+    display: flex;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid #2a2a2a;
+  }
+  .sidebar-link {
+    color: #555;
+    font-family: var(--font-serif);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .sidebar-link:hover { color: #aaa; }
+</style>

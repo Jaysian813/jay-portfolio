@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Contact" currentPage="Contact">
+  <div class="page-title">Get <em>in Touch</em></div>
+  <div class="page-subtitle">Best reached via LinkedIn or email</div>
+
+  <div class="divider"></div>
+
+  <div class="contact-list">
+    <a href="mailto:jay.meadows0813@gmail.com" class="contact-item">
+      <div class="contact-label">Email</div>
+      <div class="contact-value">jay.meadows0813@gmail.com</div>
+    </a>
+    <a href="https://linkedin.com/in/JM1001" target="_blank" rel="noopener" class="contact-item">
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-value">linkedin.com/in/JM1001</div>
+    </a>
+    <a href="https://github.com/Jaysian813" target="_blank" rel="noopener" class="contact-item">
+      <div class="contact-label">GitHub</div>
+      <div class="contact-value">github.com/Jaysian813</div>
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact-list { display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-card);
+    padding: 16px 18px;
+    border-left: 3px solid var(--color-accent);
+    transition: box-shadow 0.15s;
+  }
+  .contact-item:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  .contact-label {
+    font-size: 8px;
+    color: var(--color-accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .contact-value {
+    font-size: 13px;
+    color: var(--color-dark);
+  }
+</style>
